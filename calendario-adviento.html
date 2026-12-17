@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro Calendario de Adviento</title>
+  <meta name="description" content="Un calendario de adviento hecho con amor, lleno de sorpresas para ti.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #1a0f1f;
+      --bg-2: #3a1630;
+      --bg-3: #6b1f3a;
+      --rose: #f3b7c6;
+      --rose-deep: #d86b86;
+      --gold: #f2d28a;
+      --gold-deep: #d4a84a;
+      --cream: #fff7f2;
+      --paper: #fffaf7;
+      --ink: #3d2433;
+      --muted: #7a5a6a;
+      --locked: #6d5a66;
+      --card-shadow: 0 18px 40px rgba(0,0,0,0.28);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(242, 210, 138, 0.18), transparent 60%),
+        radial-gradient(800px 500px at 90% 10%, rgba(243, 183, 198, 0.18), transparent 60%),
+        radial-gradient(700px 500px at 50% 100%, rgba(216, 107, 134, 0.2), transparent 60%),
+        linear-gradient(180deg, var(--bg-1) 0%, #2a1226 40%, #3f1830 100%);
+      overflow-x: hidden;
+    }
+
+    /* Soft stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 120px 80px, rgba(255,245,200,0.8), transparent),
+        radial-gradient(2px 2px at 220px 160px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 320px 40px, rgba(255,220,230,0.7), transparent),
+        radial-gradient(2px 2px at 420px 140px, rgba(255,255,255,0.5), transparent);
+      background-size: 500px 220px;
+      opacity: 0.55;
+      z-index: 0;
+    }
+    .stars::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 60px 120px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(2px 2px at 260px 60px, rgba(255,240,190,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 460px 100px, rgba(255,255,255,0.6), transparent);
+      background-size: 520px 260px;
+      background-position: 80px 40px;
+      opacity: 0.8;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      padding: 28px 16px 10px;
+      max-width: 820px;
+      margin: 0 auto 10px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding: 8px 14px;
+      border: 1px solid rgba(242, 210, 138, 0.35);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.1;
+      margin: 10px 0 10px;
+      color: #fff6f8;
+      text-shadow: 0 6px 30px rgba(216, 107, 134, 0.35);
+      font-weight: 400;
+    }
+    .hero .subtitle {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      color: #f6dde5;
+      margin: 0 auto;
+      line-height: 1.7;
+      max-width: 700px;
+    }
+    .hero .love-note {
+      margin-top: 16px;
+      font-size: 0.98rem;
+      color: #f0d7c9;
+      line-height: 1.7;
+    }
+    .love-note span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 26px auto 24px;
+      padding: 14px 18px;
+      max-width: 1100px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .progress-label {
+      font-size: 0.95rem;
+      color: #f6e7ea;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .progress-label strong { color: var(--gold); }
+    .progress-bar {
+      width: min(280px, 52vw);
+      height: 10px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f09ab0, #f2d28a);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 11px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, filter 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible, .gift:focus-visible, .modal-close:focus-visible, .nav-btn:focus-visible {
+      outline: 3px solid rgba(242, 210, 138, 0.9);
+      outline-offset: 3px;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: #fbeef1;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.14); }
+    .btn-warm {
+      background: linear-gradient(180deg, #f5c8d4, #e89ab0);
+      color: #4a1f30;
+      box-shadow: 0 8px 20px rgba(232, 154, 176, 0.25);
+    }
+    .btn-warm:hover { filter: brightness(1.03); }
+
+    /* Grid */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 22px 18px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 4px 20px;
+    }
+    @media (max-width: 1100px) {
+      .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .calendar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
+    }
+    @media (max-width: 420px) {
+      .calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
+    }
+
+    /* Gift card */
+    .gift {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gift-scene {
+      width: 100%;
+      max-width: 170px;
+      aspect-ratio: 1 / 1.1;
+      perspective: 900px;
+      perspective-origin: 50% 35%;
+      margin: 0 auto;
+    }
+    .gift-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease;
+    }
+    .gift:hover .gift-box {
+      transform: translateY(-8px) rotateX(-4deg) rotateY(-4deg);
+    }
+    .gift.is-locked:hover .gift-box {
+      transform: translateY(-2px);
+    }
+    .gift.is-opened .gift-box {
+      transform: translateY(-4px);
+    }
+
+    /* Box body */
+    .box-body {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 6%;
+      height: 58%;
+      border-radius: 6px 6px 10px 10px;
+      transform-style: preserve-3d;
+      transform: translateZ(20px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .box-front, .box-back, .box-left, .box-right, .box-bottom {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    .box-front {
+      background: linear-gradient(180deg, var(--box-light) 0%, var(--box-main) 45%, var(--box-dark) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 14%;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .box-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg,
+          transparent calc(50% - 7px),
+          var(--ribbon) calc(50% - 7px),
+          var(--ribbon-light) 50%,
+          var(--ribbon) calc(50% + 7px),
+          transparent calc(50% + 7px));
+      opacity: 0.95;
+    }
+    .box-front::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      top: 42%;
+      height: 14px;
+      background: linear-gradient(180deg, var(--ribbon-light), var(--ribbon), var(--ribbon-dark));
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+    /* 3D depth sides */
+    .box-left, .box-right {
+      top: 4px;
+      bottom: 0;
+      width: 26px;
+      inset-inline: auto;
+      background: linear-gradient(180deg, var(--box-main), var(--box-dark));
+      filter: brightness(0.72);
+      border-radius: 4px;
+    }
+    .box-left {
+      left: -18px;
+      transform: rotateY(-90deg) translateZ(8px);
+      transform-origin: right center;
+    }
+    .box-right {
+      right: -18px;
+      transform: rotateY(90deg) translateZ(8px);
+      transform-origin: left center;
+    }
+    .box-bottom-face {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: -18px;
+      height: 26px;
+      background: var(--box-dark);
+      filter: brightness(0.55);
+      transform: rotateX(-90deg) translateZ(6px);
+      transform-origin: top center;
+      border-radius: 4px;
+    }
+
+    .day-number {
+      position: relative;
+      z-index: 2;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: rgba(255,255,255,0.96);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.28);
+      line-height: 1;
+    }
+
+    /* Lid */
+    .lid {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: 58%;
+      height: 28%;
+      transform-style: preserve-3d;
+      transform-origin: 50% 100%;
+      transform: translateZ(28px) rotateX(0deg);
+      transition: transform 0.9s cubic-bezier(0.22, 0.9, 0.2, 1.05);
+      z-index: 5;
+    }
+    .lid-top {
+      position: absolute;
+      left: 0; right: 0; top: 0; bottom: 10px;
+      background: linear-gradient(180deg, var(--lid-light) 0%, var(--box-main) 100%);
+      border-radius: 8px 8px 4px 4px;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      transform-style: preserve-3d;
+    }
+    .lid-top::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(90deg,
+          transparent calc(50% - 8px),
+          var(--ribbon) calc(50% - 8px),
+          var(--ribbon-light) 50%,
+          var(--ribbon) calc(50% + 8px),
+          transparent calc(50% + 8px));
+    }
+    .lid-front {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 16px;
+      background: linear-gradient(180deg, var(--box-main), var(--box-dark));
+      border-radius: 0 0 4px 4px;
+      transform-origin: top center;
+      transform: rotateX(-90deg);
+      filter: brightness(0.85);
+    }
+
+    /* Bow */
+    .bow {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(10px);
+      width: 56px;
+      height: 34px;
+      z-index: 6;
+    }
+    .bow::before, .bow::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      width: 26px;
+      height: 20px;
+      border: 4px solid var(--ribbon-light);
+      border-radius: 50% 50% 10px 50%;
+      background: linear-gradient(135deg, var(--ribbon-light), var(--ribbon));
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    .bow::before {
+      left: 0;
+      transform: rotate(-20deg);
+      border-radius: 50% 50% 10px 50%;
+    }
+    .bow::after {
+      right: 0;
+      transform: rotate(20deg) scaleX(-1);
+      border-radius: 50% 50% 10px 50%;
+    }
+    .bow-knot {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      width: 14px;
+      height: 14px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle at 35% 35%, #ffe9a8, var(--ribbon) 70%);
+      border-radius: 4px;
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .bow-tail {
+      position: absolute;
+      top: 22px;
+      width: 10px;
+      height: 16px;
+      background: linear-gradient(180deg, var(--ribbon), var(--ribbon-dark));
+      border-radius: 0 0 3px 3px;
+    }
+    .bow-tail.left { left: 18px; transform: rotate(18deg); }
+    .bow-tail.right { right: 18px; transform: rotate(-18deg); }
+
+    /* Sparkle inside */
+    .box-glow {
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 20%;
+      height: 35%;
+      background: radial-gradient(ellipse at center, rgba(255, 244, 200, 0.95) 0%, rgba(255, 210, 140, 0.4) 40%, transparent 70%);
+      border-radius: 50%;
+      transform: translateZ(10px) scale(0.5);
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.6s ease;
+      filter: blur(2px);
+      z-index: 1;
+    }
+
+    /* Opening / opened states */
+    .gift.opening .lid,
+    .gift.is-opened .lid {
+      transform: translateZ(28px) rotateX(-115deg) translateY(-6px);
+    }
+    .gift.opening .box-glow,
+    .gift.is-opened .box-glow {
+      opacity: 1;
+      transform: translateZ(10px) scale(1.2);
+    }
+    .gift.opening .gift-box {
+      animation: boxPop 0.7s ease;
+    }
+    @keyframes boxPop {
+      0% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-10px) scale(1.02); }
+      60% { transform: translateY(-4px) scale(1); }
+      100% { transform: translateY(-4px) scale(1); }
+    }
+
+    /* Tag / status */
+    .gift-tag {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f3dde4;
+      min-height: 1.2em;
+      text-align: center;
+      padding: 0 4px;
+    }
+    .gift.is-locked .gift-tag { color: #d7c2ca; }
+    .gift.is-opened .gift-tag { color: var(--gold); }
+    .gift.is-today .gift-tag { color: #ffdbe6; }
+
+    /* Locked state */
+    .gift.is-locked { cursor: pointer; }
+    .gift.is-locked .box-front,
+    .gift.is-locked .lid-top {
+      filter: saturate(0.25) brightness(0.78);
+    }
+    .gift.is-locked .box-front::before,
+    .gift.is-locked .box-front::after,
+    .gift.is-locked .lid-top::before,
+    .gift.is-locked .bow::before,
+    .gift.is-locked .bow::after,
+    .gift.is-locked .bow-knot,
+    .gift.is-locked .bow-tail {
+      filter: saturate(0.2) brightness(0.85);
+    }
+    .lock-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -10%) translateZ(40px);
+      width: 42px;
+      height: 42px;
+      background: rgba(45, 28, 38, 0.72);
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+      color: #f3dbe3;
+    }
+    .lock-badge svg { width: 20px; height: 20px; fill: currentColor; }
+    .gift:not(.is-locked) .lock-badge { display: none; }
+    .gift.is-locked .day-number { opacity: 0.55; }
+
+    /* Today badge */
+    .today-badge {
+      position: absolute;
+      top: 4px;
+      right: 10%;
+      background: linear-gradient(180deg, #ffe59a, #f0c86a);
+      color: #5a3510;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 5px 8px;
+      border-radius: 999px;
+      z-index: 20;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transform: translateZ(50px);
+    }
+    .gift:not(.is-today) .today-badge { display: none; }
+
+    /* Opened seal */
+    .opened-seal {
+      position: absolute;
+      top: 8px;
+      left: 10%;
+      width: 28px;
+      height: 28px;
+      background: rgba(255, 247, 242, 0.92);
+      color: #c45772;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      z-index: 20;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      transform: translateZ(50px);
+      font-weight: 900;
+    }
+    .gift.is-opened .opened-seal { display: flex; }
+
+    /* Color themes for boxes */
+    .theme-rose {
+      --box-light: #e9a7b8; --box-main: #d46f8a; --box-dark: #a84a63;
+      --lid-light: #f0bfd0;
+      --ribbon: #f7dea0; --ribbon-light: #fff0bf; --ribbon-dark: #d8b86a;
+    }
+    .theme-wine {
+      --box-light: #b86a7e; --box-main: #8f3f5a; --box-dark: #652a40;
+      --lid-light: #cc8396;
+      --ribbon: #f2d28a; --ribbon-light: #fff0b8; --ribbon-dark: #d4a84a;
+    }
+    .theme-gold {
+      --box-light: #f0d79a; --box-main: #dcb062; --box-dark: #b8873e;
+      --lid-light: #f7e6b8;
+      --ribbon: #d86b86; --ribbon-light: #f0a0b5; --ribbon-dark: #b04a65;
+    }
+    .theme-plum {
+      --box-light: #9a6f96; --box-main: #6f466e; --box-dark: #4e2f52;
+      --lid-light: #b58ab0;
+      --ribbon: #f2d28a; --ribbon-light: #fff0b8; --ribbon-dark: #d4a84a;
+    }
+    .theme-blush {
+      --box-light: #f2cfc8; --box-main: #e3a9a2; --box-dark: #c47e7a;
+      --lid-light: #f8e0da;
+      --ribbon: #b85a74; --ribbon-light: #da8098; --ribbon-dark: #8f3f5a;
+    }
+    .theme-forest {
+      --box-light: #8fae93; --box-main: #5f8268; --box-dark: #3f5f4a;
+      --lid-light: #aecaaf;
+      --ribbon: #f2d28a; --ribbon-light: #fff0b8; --ribbon-dark: #d4a84a;
+    }
+
+    /* Shake for locked */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-2deg); }
+      40% { transform: translateX(6px) rotate(2deg); }
+      60% { transform: translateX(-4px) rotate(-1deg); }
+      80% { transform: translateX(4px) rotate(1deg); }
+    }
+    .gift.shake .gift-scene {
+      animation: shake 0.45s ease;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal.show { display: flex; }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 12, 22, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal-panel {
+      position: relative;
+      width: min(760px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow: auto;
+      background: linear-gradient(180deg, #fffaf8 0%, #fff3f5 100%);
+      color: var(--ink);
+      border-radius: 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.7);
+      animation: modalIn 0.35s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 26px 28px 0;
+    }
+    .modal-day {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #b85f78;
+      margin-bottom: 8px;
+    }
+    .modal-day::before {
+      content: '❤';
+      font-size: 0.75rem;
+      color: #e07a96;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
+      line-height: 1.2;
+      margin: 0;
+      color: #4a2235;
+      padding-right: 10px;
+    }
+    .modal-close {
+      appearance: none;
+      border: none;
+      background: #f6e7ea;
+      color: #7a4a5a;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .modal-close:hover { background: #efd6dc; transform: scale(1.04); }
+
+    .modal-body {
+      padding: 22px 28px 10px;
+    }
+    .surprise-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .surprise-layout.has-photo {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    @media (max-width: 700px) {
+      .surprise-layout.has-photo { grid-template-columns: 1fr; }
+      .modal-header { padding: 22px 20px 0; }
+      .modal-body { padding: 18px 20px 8px; }
+      .modal-footer { padding: 16px 20px 22px; }
+    }
+
+    .photo-frame {
+      background: #fff;
+      padding: 10px 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(74, 34, 53, 0.13);
+      border: 1px solid #f0e2e4;
+      transform: rotate(-1.2deg);
+    }
+    .photo-frame img {
+      width: 100%;
+      display: block;
+      border-radius: 6px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: linear-gradient(180deg, #f8eaee, #efe0e4);
+    }
+    .photo-caption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #8a6272;
+      text-align: center;
+      font-style: italic;
+      line-height: 1.5;
+      min-height: 1.2em;
+    }
+    .photo-fallback {
+      display: none;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #fbeef1, #f5e3e7);
+      color: #9a6576;
+      padding: 24px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .photo-fallback .fallback-icon { font-size: 2rem; }
+    .photo-frame.img-error img { display: none; }
+    .photo-frame.img-error .photo-fallback { display: flex; }
+
+    .letter {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.0), rgba(255, 244, 246, 0.7)),
+        repeating-linear-gradient(180deg, transparent, transparent 31px, rgba(232, 190, 200, 0.18) 31px, rgba(232, 190, 200, 0.18) 32px);
+      padding: 22px 22px 20px;
+      border-radius: 16px;
+      border: 1px solid #f0dfe3;
+      min-height: 180px;
+    }
+    .letter-text {
+      font-size: 1.02rem;
+      line-height: 1.9;
+      color: #4d2e3c;
+      white-space: pre-line;
+      margin: 0;
+    }
+    .letter-sign {
+      margin-top: 20px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      color: #c45f7a;
+    }
+    .surprise-layout.has-photo .letter {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 28px 28px;
+      flex-wrap: wrap;
+    }
+    .modal-nav {
+      display: flex;
+      gap: 10px;
+    }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid #ead5da;
+      background: #fff;
+      color: #6a3f52;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 110px;
+    }
+    .nav-btn:hover:not(:disabled) { background: #fbf0f2; transform: translateY(-1px); }
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .modal-counter {
+      font-size: 0.86rem;
+      color: #8a6a78;
+      font-weight: 700;
+    }
+
+    /* Locked message modal content */
+    .locked-message {
+      text-align: center;
+      padding: 30px 20px 10px;
+    }
+    .locked-icon {
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+    .locked-message p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #5a3a48;
+      margin: 0 0 8px;
+    }
+    .locked-message .unlock-date {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 18px;
+      background: #fbeef1;
+      color: #b04f6a;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 28px 16px 10px;
+      color: #e8d2d8;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .footer .sig {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: #f3c6d3;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(58, 30, 45, 0.96);
+      color: #fff6f8;
+      padding: 14px 22px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      font-size: 0.92rem;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: min(560px, calc(100vw - 40px));
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Confirm dialog */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 12, 22, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 150;
+      backdrop-filter: blur(4px);
+    }
+    .confirm-overlay.show { display: flex; }
+    .confirm-card {
+      background: #fffaf8;
+      color: var(--ink);
+      padding: 28px;
+      border-radius: 22px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+    .confirm-card h3 {
+      margin: 0 0 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      color: #4a2235;
+    }
+    .confirm-card p {
+      margin: 0 0 20px;
+      line-height: 1.7;
+      color: #6a4a58;
+      font-size: 0.95rem;
+    }
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-danger {
+      background: #d86b86;
+      color: #fff;
+    }
+    .btn-danger:hover { filter: brightness(1.05); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">Una sorpresa para ti</p>
+      <h1>Nuestro Calendario de Adviento</h1>
+      <p class="subtitle">
+        24 cajitas, 24 pequeños pedacitos de mi corazón. 
+        Cada día guarda una sorpresa hecha con amor, pensada solo para ti.
+      </p>
+      <p class="love-note">
+        De mí, para la niña que hace que mi mundo se sienta como <span>mi partida favorita</span>. ✨
+      </p>
+    </header>
+
+    <div class="toolbar" aria-label="Progreso del calendario">
+      <div class="progress-wrap">
+        <div class="progress-label">Sorpresas abiertas: <strong><span id="openedCount">0</span> / 24</strong></div>
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-ghost" id="btnReset" type="button" title="Borrar el progreso guardado">Reiniciar progreso</button>
+      </div>
+    </div>
+
+    <main>
+      <section class="calendar-grid" id="calendarGrid" aria-label="Calendario de adviento de 24 días">
+        <!-- Las cajitas se generan con JavaScript -->
+      </section>
+    </main>
+
+    <footer class="footer">
+      Hecho con todo mi amor, un día a la vez.
+      <span class="sig">Con amor, tu chico</span>
+    </footer>
+  </div>
+
+  <!-- Modal de sorpresa -->
+  <div class="modal" id="surpriseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" role="document">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <p class="modal-day" id="modalDayLabel">Día 1</p>
+          <h2 class="modal-title" id="modalTitle">Sorpresa</h2>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Contenido dinámico -->
+      </div>
+      <div class="modal-footer">
+        <div class="modal-nav">
+          <button class="nav-btn" id="btnPrev" type="button" aria-label="Sorpresa anterior">&#8592; Anterior</button>
+          <button class="nav-btn" id="btnNext" type="button" aria-label="Sorpresa siguiente">Siguiente &#8594;</button>
+        </div>
+        <div class="modal-counter" id="modalCounter">1 / 24</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmación de reinicio -->
+  <div class="confirm-overlay" id="confirmOverlay" aria-hidden="true">
+    <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle">¿Reiniciar el progreso?</h3>
+      <p>Esto cerrará todas las cajitas que ya abriste en este dispositivo. Las sorpresas seguirán ahí, pero tendrás que volver a abrirlas.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" id="confirmCancel" type="button" style="color:#5a3a48; border-color:#e6d2d8; background:#fff;">Cancelar</button>
+        <button class="btn btn-danger" id="confirmReset" type="button">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    // ============================================================
+    //  CONFIGURACIÓN FÁCIL DE EDITAR
+    // ============================================================
+    // Año del calendario. Los días se desbloquean el 1-24 de diciembre de este año.
+    const ADVENT_YEAR = 2026;
+
+    // Firma por defecto (puedes cambiarla o usar "sign" en cada sorpresa).
+    const SIGNATURE = "Tu chico";
+
+    // Clave para guardar el progreso en este navegador.
+    const STORAGE_KEY = "calendario_adviento_amor_2026";
+
+    // ============================================================
+    //  SORPRESAS (edita aquí los textos, títulos e imágenes)
+    //  type: "letter" = solo carta
+    //  type: "photo"  = foto + carta
+    // ============================================================
+    const SURPRISES = [
+      {
+        day: 1,
+        type: "letter",
+        title: "Nivel 1: Un nuevo comienzo",
+        sign: "tu chico",
+        text: "Hoy empieza una pequeña aventura de 24 días, y me encanta que seas tú quien la esté jugando conmigo.\n\nQuise hacer este calendario para recordarte, día a día, lo mucho que significas para mí. No es solo un regalo: es una forma bonita de decirte que me haces feliz en lo simple, en lo cotidiano y en lo mágico.\n\nGracias por existir. Ojalá cada cajita te saque una sonrisa."
+      },
+      {
+        day: 2,
+        type: "photo",
+        title: "Nivel 2: Un recuerdo que amo",
+        image: "FOTOS/img1.jpeg",
+        caption: "Uno de esos momentos que guardo en mi corazón.",
+        sign: "tu niño",
+        text: "Esta foto me recuerda que los momentos contigo valen más que cualquier tesoro legendario.\n\nMe gusta mirarla y pensar en lo afortunado que soy por compartir la vida contigo. Contigo, hasta lo normal se siente especial."
+      },
+      {
+        day: 3,
+        type: "letter",
+        title: "Nivel 3: Mi compañera de equipo",
+        sign: "tu bebé",
+        text: "Si la vida fuera un videojuego, tú serías mi compañera de equipo favorita: la que me anima, la que me hace reír y la que convierte cualquier misión difícil en algo más bonito.\n\nA tu lado no necesito trucos ni atajos. Solo necesito tu mano y tu sonrisa para sentir que voy por el camino correcto."
+      },
+      {
+        day: 4,
+        type: "letter",
+        title: "Nivel 4: Tu sonrisa",
+        sign: "tu cuysito",
+        text: "Tu sonrisa tiene un poder especial: me arregla el día sin decir una sola palabra.\n\nHay días en los que solo pienso en ti y, sin darme cuenta, ya estoy sonriendo. Gracias por esa luz tan bonita que llevas dentro y por compartirla conmigo."
+      },
+      {
+        day: 5,
+        type: "photo",
+        title: "Nivel 5: Mi escena favorita",
+        image: "FOTOS/img2.jpeg",
+        caption: "Mi lugar favorito siempre es contigo.",
+        sign: "tu cuysito",
+        text: "Si pudiera guardar escenas de mi vida como en una galería, esta estaría entre mis favoritas.\n\nNo por lo que se ve, sino por lo que siento cuando estoy contigo: paz, alegría y unas ganas enormes de seguir creando recuerdos a tu lado."
+      },
+      {
+        day: 6,
+        type: "letter",
+        title: "Nivel 6: Pequeña poción de amor",
+        sign: "tu niño",
+        text: "Si existiera una poción para la felicidad, tendría tu voz, tu risa, tus abrazos y esa forma tan tuya de hacerme sentir en casa.\n\nTú eres mi cura favorita para los días pesados y mi motivo favorito para celebrar los días buenos."
+      },
+      {
+        day: 7,
+        type: "letter",
+        title: "Nivel 7: Cuando pienso en ti",
+        sign: "tu chico",
+        text: "Cuando pienso en ti, mi corazón se siente tranquilo.\n\nPienso en lo bonita que eres por dentro y por fuera, en tu ternura, en tu fuerza y en todas las pequeñas cosas que te hacen única. Me encanta descubrirte un poquito más cada día."
+      },
+      {
+        day: 8,
+        type: "photo",
+        title: "Nivel 8: Un pedacito de nosotros",
+        image: "FOTOS/img3.jpeg",
+        caption: "Un pedacito de nosotros, en una versión tierna.",
+        sign: "tu bebé",
+        text: "Esta sorpresa es muy especial para mí.\n\nEsta foto me hace pensar en un pedacito de nosotros: con mi amor por los videojuegos, listo para compartir una partida conmigo, y con tu amor por los Takis, heredando ese antojo tan tuyo que tanto me encanta.\n\nNo sé qué nos depare el futuro, pero imaginar cositas así contigo me hace sonreír y me llena el corazón."
+      },
+      {
+        day: 9,
+        type: "letter",
+        title: "Nivel 9: Mi lugar seguro",
+        sign: "tu bebé",
+        text: "Contigo aprendí que el lugar seguro no siempre es un sitio, a veces es una persona.\n\nY tú eres eso para mí: calma cuando todo va rápido, abrazo cuando hace falta y alegría cuando el día se pone gris. Gracias por ser mi refugio favorito."
+      },
+      {
+        day: 10,
+        type: "letter",
+        title: "Nivel 10: Misión secreta",
+        sign: "tu cuysito",
+        text: "Misión secreta del día: hacerte sentir amada.\n\nResultado esperado: una sonrisa tuya.\nRecompensa: mi corazón feliz.\n\nLa verdad es que esa misión la tengo todos los días, y no pienso dejar de intentarlo nunca."
+      },
+      {
+        day: 11,
+        type: "photo",
+        title: "Nivel 11: Tú, mi mejor recompensa",
+        image: "FOTOS/img4.jpeg",
+        caption: "La mejor parte de mi historia eres tú.",
+        sign: "tu chico",
+        text: "No necesito ganar nada más cuando ya te tengo a ti.\n\nEres de esas personas que llegan a la vida para hacerla más bonita, y yo me siento muy afortunado de caminar contigo."
+      },
+      {
+        day: 12,
+        type: "letter",
+        title: "Nivel 12: A mitad de la aventura",
+        sign: "tu niño",
+        text: "Ya vamos por la mitad de este calendario, pero lo que siento por ti no va ni por la mitad: va creciendo cada día.\n\nMe gusta pensar en todo lo que hemos vivido y en todo lo que nos falta por vivir. Contigo, el futuro se siente como una aventura que sí quiero jugar."
+      },
+      {
+        day: 13,
+        type: "letter",
+        title: "Nivel 13: Lo que amo de ti",
+        sign: "tu chico",
+        text: "Amo tu forma de ser.\nAmo cómo me miras.\nAmo cómo me haces sentir.\nAmo tu ternura, tu risa y hasta tus ocurrencias.\n\nAmo tantas cosas de ti que esta cajita se queda pequeña para nombrarlas todas."
+      },
+      {
+        day: 14,
+        type: "photo",
+        title: "Nivel 14: Siempre voy a cuidarte",
+        image: "FOTOS/img5.jpeg",
+        caption: "Contigo quiero estar en todos los papeles de la vida.",
+        sign: "tu niño",
+        text: "Esta foto me encanta porque, aunque sea un momento divertido donde yo soy el doctor y tú mi paciente, para mí representa algo muy bonito.\n\nQuiero cuidarte, estar contigo cuando no te sientas bien y ser todo lo que necesites en cada momento: tu doctor, tu amigo, tu pareja, tu amante, tu consejero y tu lugar seguro.\n\nMe encanta la idea de acompañarte en todo, mi vida."
+      },
+      {
+        day: 15,
+        type: "letter",
+        title: "Nivel 15: Un abrazo en palabras",
+        sign: "tu bebé",
+        text: "Si hoy pudieras abrir esta cajita y encontrar algo físico, ojalá fuera un abrazo mío bien largo de esos que te hacen sentir protegida.\n\nMientras tanto, te dejo este abrazo en palabras: estoy aquí, te quiero y me importas más de lo que imaginas."
+      },
+      {
+        day: 16,
+        type: "photo",
+        title: "Nivel 16: Otro recuerdo para guardar",
+        image: "FOTOS/img6.jpeg",
+        caption: "Contigo, cada recuerdo se vuelve especial.",
+        sign: "tu bebé",
+        text: "Me encanta esta foto porque me recuerda lo bonito que es tener momentos contigo.\n\nQuiero seguir coleccionando recuerdos así, como quien guarda los mejores ítems de una aventura: con cuidado, con cariño y con ganas de no olvidarlos nunca."
+      },
+      {
+        day: 17,
+        type: "letter",
+        title: "Nivel 17: Mi suerte",
+        sign: "tu cuysito",
+        text: "A veces pienso en la suerte que tuve de coincidir contigo.\n\nDe todas las cosas bonitas que me han pasado, tú eres una de mis favoritas. Y no lo digo por decir: lo siento de verdad cada vez que hablo contigo, cada vez que te veo y cada vez que me haces sonreír."
+      },
+      {
+        day: 18,
+        type: "letter",
+        title: "Nivel 18: Promesa de jugador",
+        sign: "tu niño",
+        text: "Te hago una promesa sencilla, pero real:\n\nPrometo cuidar lo nuestro, apoyarte, hacerte reír y estar contigo en las buenas y en las no tan buenas.\n\nNo soy perfecto, pero mi corazón sí tiene claro a quién elige todos los días: a ti."
+      },
+      {
+        day: 19,
+        type: "photo",
+        title: "Nivel 19: Mi foto favorita",
+        image: "FOTOS/img7.jpeg",
+        caption: "Cada versión de nosotros me encanta.",
+        sign: "tu cuysito",
+        text: "Míranos... no puedo evitar sonreír.\n\nMe gusta esta foto porque tiene algo que me encanta de nosotros: esa sensación de que juntos podemos con todo, y de que la vida se ve más bonita cuando la compartimos."
+      },
+      {
+        day: 20,
+        type: "letter",
+        title: "Nivel 20: Lo que sueño contigo",
+        sign: "tu chico",
+        text: "Sueño con más días contigo.\nCon más risas tontas.\nCon más abrazos largos.\nCon más planes, más recuerdos y más momentos que nos hagan decir: “qué bonito es esto”.\n\nSoñar contigo es fácil, porque tú haces que el futuro se vea hermoso."
+      },
+      {
+        day: 21,
+        type: "letter",
+        title: "Nivel 21: Gracias por existir",
+        sign: "tu bebé",
+        text: "Gracias por existir y por llegar a mi vida.\n\nGracias por tu cariño, por tu paciencia, por tu forma de ser y por todos los momentos que compartimos. Puede que no siempre lo diga perfecto, pero mi corazón te agradece en cada latido."
+      },
+      {
+        day: 22,
+        type: "letter",
+        title: "Nivel 22: Tu magia",
+        sign: "tu cuysito",
+        text: "Tienes una magia que no se explica.\n\nLa magia de hacerme sentir bien con solo aparecer, de volver especial un momento cualquiera y de quedarte en mis pensamientos de la forma más bonita. Eres increíble, y me encanta que seas tú."
+      },
+      {
+        day: 23,
+        type: "letter",
+        title: "Nivel 23: Casi en la meta",
+        sign: "tu niño",
+        text: "Mañana se abre la última cajita, pero esto no es un final.\n\nSi esto fuera un juego, diría que apenas vamos desbloqueando nuevos niveles juntos. Y yo quiero seguir jugando esta historia contigo, sin prisa, disfrutando cada momento."
+      },
+      {
+        day: 24,
+        type: "letter",
+        title: "Nivel 24: El regalo más grande",
+        sign: "tu chico que te ama",
+        text: "Llegamos al último día, mi pequeña.\n\nY si tuviera que elegir el regalo más grande de todos, te elegiría a ti. Una y mil veces.\n\nGracias por hacer mi vida más bonita, por ser mi alegría, mi calma y mi aventura favorita. Ojalá este calendario te haya recordado algo que nunca quiero que olvides: te quiero muchísimo, y me siento muy feliz de tenerte.\n\nFeliz Navidad, mi niña hermosa."
+      }
+    ];
+
+    // ============================================================
+    //  LÓGICA
+    // ============================================================
+    const grid = document.getElementById('calendarGrid');
+    const modal = document.getElementById('surpriseModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalClose = document.getElementById('modalClose');
+    const modalDayLabel = document.getElementById('modalDayLabel');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalCounter = document.getElementById('modalCounter');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnReset = document.getElementById('btnReset');
+    const confirmOverlay = document.getElementById('confirmOverlay');
+    const confirmCancel = document.getElementById('confirmCancel');
+    const confirmReset = document.getElementById('confirmReset');
+    const openedCountEl = document.getElementById('openedCount');
+    const progressFill = document.getElementById('progressFill');
+    const toastEl = document.getElementById('toast');
+
+    let openedDays = loadOpenedDays();
+    let currentModalDay = 1;
+    let lastFocusedElement = null;
+    let toastTimer = null;
+
+    const THEMES = ['theme-rose', 'theme-wine', 'theme-gold', 'theme-plum', 'theme-blush', 'theme-forest'];
+
+    function isPreviewMode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('preview') === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getTodayParts() {
+      const now = new Date();
+      return {
+        year: now.getFullYear(),
+        month: now.getMonth(), // 0 = enero, 11 = diciembre
+        date: now.getDate()
+      };
+    }
+
+    function isUnlocked(day) {
+      if (isPreviewMode()) return true;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const unlockDate = new Date(ADVENT_YEAR, 11, day); // 11 = diciembre
+      return today >= unlockDate;
+    }
+
+    function isToday(day) {
+      const t = getTodayParts();
+      return t.year === ADVENT_YEAR && t.month === 11 && t.date === day;
+    }
+
+    function unlockLabel(day) {
+      return `Se desbloquea el ${day} de diciembre de ${ADVENT_YEAR}`;
+    }
+
+    function loadOpenedDays() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(n => Number.isInteger(n) && n >= 1 && n <= 24);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOpenedDays() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(openedDays));
+      } catch (e) {
+        // Si localStorage falla (modo privado/restricciones), la app sigue funcionando.
+      }
+    }
+
+    function markOpened(day) {
+      if (!openedDays.includes(day)) {
+        openedDays.push(day);
+        saveOpenedDays();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatText(str) {
+      // Escapa HTML y respeta saltos de línea.
+      return escapeHtml(str).replace(/\n/g, '<br>');
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+    }
+
+    function updateProgress() {
+      const count = openedDays.length;
+      openedCountEl.textContent = count;
+      progressFill.style.width = (count / 24 * 100) + '%';
+    }
+
+    function buildGiftMarkup(day) {
+      const theme = THEMES[(day - 1) % THEMES.length];
+      const unlocked = isUnlocked(day);
+      const opened = openedDays.includes(day);
+      const today = isToday(day);
+
+      const classes = [
+        'gift',
+        theme,
+        unlocked ? 'is-unlocked' : 'is-locked',
+        opened ? 'is-opened' : '',
+        today ? 'is-today' : ''
+      ].filter(Boolean).join(' ');
+
+      const statusText = opened
+        ? 'Abierta ♥'
+        : (unlocked ? 'Lista para abrir' : `Se abre el ${day} de dic.`);
+
+      const aria = opened
+        ? `Día ${day}, sorpresa abierta. Abrir de nuevo.`
+        : (unlocked
+          ? `Día ${day}, disponible. Abrir sorpresa.`
+          : `Día ${day}, bloqueado. ${unlockLabel(day)}.`);
+
+      return `
+        <button type="button" class="${classes}" data-day="${day}" aria-label="${escapeHtml(aria)}">
+          <span class="today-badge">Hoy</span>
+          <span class="opened-seal" aria-hidden="true">♥</span>
+          <div class="gift-scene">
+            <div class="gift-box">
+              <div class="box-glow" aria-hidden="true"></div>
+              <div class="lid">
+                <div class="lid-top"></div>
+                <div class="lid-front"></div>
+                <div class="bow" aria-hidden="true">
+                  <span class="bow-knot"></span>
+                  <span class="bow-tail left"></span>
+                  <span class="bow-tail right"></span>
+                </div>
+              </div>
+              <div class="box-body">
+                <div class="box-front">
+                  <span class="day-number">${day}</span>
+                </div>
+                <div class="box-bottom-face" aria-hidden="true"></div>
+              </div>
+              <div class="lock-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                  <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-6 7a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm3-7H10V7a2 2 0 1 1 4 0v2Z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <span class="gift-tag" id="tag-${day}">${escapeHtml(statusText)}</span>
+        </button>
+      `;
+    }
+
+    function renderCalendar() {
+      let html = '';
+      for (let day = 1; day <= 24; day++) {
+        html += buildGiftMarkup(day);
+      }
+      grid.innerHTML = html;
+      updateProgress();
+    }
+
+    function updateGiftCard(day) {
+      const btn = grid.querySelector(`.gift[data-day="${day}"]`);
+      if (!btn) return;
+      const unlocked = isUnlocked(day);
+      const opened = openedDays.includes(day);
+      btn.classList.toggle('is-locked', !unlocked);
+      btn.classList.toggle('is-unlocked', unlocked);
+      btn.classList.toggle('is-opened', opened);
+
+      const tag = btn.querySelector('.gift-tag');
+      if (tag) {
+        tag.textContent = opened ? 'Abierta ♥' : (unlocked ? 'Lista para abrir' : `Se abre el ${day} de dic.`);
+      }
+
+      const aria = opened
+        ? `Día ${day}, sorpresa abierta. Abrir de nuevo.`
+        : (unlocked
+          ? `Día ${day}, disponible. Abrir sorpresa.`
+          : `Día ${day}, bloqueado. ${unlockLabel(day)}.`);
+      btn.setAttribute('aria-label', aria);
+    }
+
+    function getSurprise(day) {
+      return SURPRISES.find(s => s.day === day);
+    }
+
+    function renderSurpriseContent(surprise) {
+      if (!surprise) {
+        modalBody.innerHTML = '<p style="padding:20px;">No se encontró esta sorpresa.</p>';
+        return;
+      }
+
+      const hasPhoto = surprise.type === 'photo' && surprise.image;
+      const caption = surprise.caption ? escapeHtml(surprise.caption) : 'Un recuerdo bonito para ti';
+
+      const photoHtml = hasPhoto ? `
+        <div class="photo-frame" id="photoFrame">
+          <img 
+            src="${escapeHtml(surprise.image)}" 
+            alt="Foto sorpresa del día ${surprise.day}" 
+            loading="lazy"
+            onerror="this.closest('.photo-frame').classList.add('img-error');"
+          >
+          <div class="photo-fallback" aria-live="polite">
+            <div class="fallback-icon">📷</div>
+            <div><strong>No pude cargar esta foto.</strong></div>
+            <div style="font-size:0.84rem;">Revisa que el archivo exista en:<br><code>${escapeHtml(surprise.image)}</code></div>
+          </div>
+          <div class="photo-caption">${caption}</div>
+        </div>
+      ` : '';
+
+      const sign = surprise.sign || SIGNATURE;
+      const letterHtml = `
+        <div class="letter">
+          <p class="letter-text">${formatText(surprise.text || '')}</p>
+          <div class="letter-sign">Con amor, ${escapeHtml(sign)}</div>
+        </div>
+      `;
+
+      modalBody.innerHTML = `
+        <div class="surprise-layout ${hasPhoto ? 'has-photo' : ''}">
+          ${photoHtml}
+          ${letterHtml}
+        </div>
+      `;
+    }
+
+    function renderLockedContent(day) {
+      modalBody.innerHTML = `
+        <div class="locked-message">
+          <div class="locked-icon">🔒</div>
+          <p>Esta cajita todavía está cerrada.</p>
+          <p>Su sorpresa estará disponible muy pronto.</p>
+          <div class="unlock-date">${escapeHtml(unlockLabel(day))}</div>
+        </div>
+      `;
+    }
+
+    function openModalForDay(day) {
+      currentModalDay = day;
+      const surprise = getSurprise(day);
+      const unlocked = isUnlocked(day);
+      const opened = openedDays.includes(day);
+
+      modalDayLabel.textContent = `Día ${day}`;
+      modalCounter.textContent = `${day} / 24`;
+
+      // Si está bloqueado, no revelamos el título de la sorpresa.
+      if (!unlocked) {
+        modalTitle.textContent = 'Sorpresa bloqueada';
+        renderLockedContent(day);
+      } else if (!opened) {
+        // Si se navega a uno no abierto pero desbloqueado, no revelamos el contenido.
+        modalTitle.textContent = 'Cajita por abrir';
+        modalBody.innerHTML = `
+          <div class="locked-message">
+            <div class="locked-icon">🎁</div>
+            <p>Esta cajita ya está disponible, pero todavía no la has abierto.</p>
+            <p>Cierra esta ventana y toca la cajita del día ${day} para descubrir su sorpresa.</p>
+          </div>
+        `;
+      } else {
+        modalTitle.textContent = surprise ? surprise.title : `Día ${day}`;
+        renderSurpriseContent(surprise);
+      }
+
+      btnPrev.disabled = day <= 1;
+      btnNext.disabled = day >= 24;
+
+      showModal();
+    }
+
+    function showSurprise(day) {
+      currentModalDay = day;
+      const surprise = getSurprise(day);
+
+      modalDayLabel.textContent = `Día ${day}`;
+      modalTitle.textContent = surprise ? surprise.title : `Día ${day}`;
+      modalCounter.textContent = `${day} / 24`;
+
+      renderSurpriseContent(surprise);
+
+      btnPrev.disabled = day <= 1;
+      btnNext.disabled = day >= 24;
+
+      showModal();
+    }
+
+    function showModal() {
+      lastFocusedElement = document.activeElement;
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      // Enfocar el botón cerrar para accesibilidad.
+      requestAnimationFrame(() => modalClose.focus({ preventScroll: true }));
+    }
+
+    function closeModal() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus({ preventScroll: true });
+      }
+    }
+
+    function navigateModal(step) {
+      const nextDay = currentModalDay + step;
+      if (nextDay < 1 || nextDay > 24) return;
+      currentModalDay = nextDay;
+      openModalForDay(nextDay);
+    }
+
+    function handleGiftClick(btn) {
+      const day = Number(btn.dataset.day);
+      if (!Number.isInteger(day)) return;
+
+      const unlocked = isUnlocked(day);
+      const opened = openedDays.includes(day);
+
+      if (!unlocked) {
+        btn.classList.remove('shake');
+        // Reinicia la animación
+        void btn.offsetWidth;
+        btn.classList.add('shake');
+        showToast(`La cajita del día ${day} se desbloquea el ${day} de diciembre.`);
+        openModalForDay(day);
+        return;
+      }
+
+      if (opened) {
+        showSurprise(day);
+        return;
+      }
+
+      // Abrir por primera vez
+      if (btn.classList.contains('opening')) return;
+      btn.classList.add('opening');
+      markOpened(day);
+      updateProgress();
+      updateGiftCard(day);
+      // Mantener clase opening para la animación visual
+      btn.classList.add('is-opened');
+
+      // Después de la animación de la tapa, mostrar la sorpresa.
+      window.setTimeout(() => {
+        showSurprise(day);
+        // Dejamos la tapa abierta (is-opened) pero quitamos opening.
+        btn.classList.remove('opening');
+      }, 950);
+    }
+
+    function attachEvents() {
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.gift');
+        if (!btn) return;
+        handleGiftClick(btn);
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', closeModal);
+
+      btnPrev.addEventListener('click', () => navigateModal(-1));
+      btnNext.addEventListener('click', () => navigateModal(1));
+
+      btnReset.addEventListener('click', () => {
+        confirmOverlay.classList.add('show');
+        confirmOverlay.setAttribute('aria-hidden', 'false');
+        confirmCancel.focus({ preventScroll: true });
+      });
+
+      confirmCancel.addEventListener('click', closeConfirm);
+      confirmOverlay.addEventListener('click', (e) => {
+        if (e.target === confirmOverlay) closeConfirm();
+      });
+
+      confirmReset.addEventListener('click', () => {
+        openedDays = [];
+        saveOpenedDays();
+        renderCalendar();
+        closeConfirm();
+        closeModal();
+        showToast('Progreso reiniciado. Las 24 cajitas volvieron a cerrarse.');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (confirmOverlay.classList.contains('show')) {
+            closeConfirm();
+            return;
+          }
+          if (modal.classList.contains('show')) {
+            closeModal();
+            return;
+          }
+        }
+
+        // Navegación con flechas cuando el modal está abierto
+        if (modal.classList.contains('show') && !confirmOverlay.classList.contains('show')) {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            navigateModal(-1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            navigateModal(1);
+          }
+        }
+      });
+    }
+
+    function closeConfirm() {
+      confirmOverlay.classList.remove('show');
+      confirmOverlay.setAttribute('aria-hidden', 'true');
+      btnReset.focus({ preventScroll: true });
+    }
+
+    function init() {
+      renderCalendar();
+      attachEvents();
+
+      // Mensaje suave si estamos en modo vista previa.
+      if (isPreviewMode()) {
+        showToast('Modo vista previa activo: todas las cajitas están desbloqueadas.');
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
